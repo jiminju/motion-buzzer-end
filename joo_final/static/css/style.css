@@ -1,0 +1,14 @@
+:root{font-family:system-ui,sans-serif;color:#172033;background:#eef2f7}
+*{box-sizing:border-box}body{margin:0}header{padding:20px;background:#172033;color:white}
+header h1{margin:0;font-size:clamp(1.4rem,4vw,2.2rem)}main{max-width:1200px;margin:auto;padding:20px}
+.panel{background:white;border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 5px 18px #0002}
+.layout{display:grid;grid-template-columns:3fr 1fr;gap:18px}label{display:grid;gap:5px;margin:10px 0}
+input,button{padding:11px;border:1px solid #a9b2c3;border-radius:8px;font-size:1rem}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}
+.buttons{display:flex;gap:10px;flex-wrap:wrap}#manualBuzz{min-width:160px;min-height:80px;font-size:1.4rem}
+.round{display:flex;justify-content:space-between}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.video-card{position:relative;background:#111;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.video-card video,.video-card canvas{width:100%;height:100%;object-fit:cover}.video-card canvas{position:absolute;inset:0;pointer-events:none}
+.video-card span{position:absolute;left:8px;bottom:8px;color:white;background:#000a;padding:4px 8px;border-radius:6px}
+.result{margin-top:15px;padding:15px;background:#eef6ff;border-radius:10px}.hidden{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>모션 버저 한국사 퀴즈쇼</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+<header><h1>🙋‍♂️ 모션 버저! 실시간 한국사 퀴즈쇼</h1><p id="connection">연결 중</p></header>
+<main>
+<section id="joinPanel" class="panel">
+  <h2>게임 참가</h2>
+  <label>방 코드<input id="roomCode" value="HIST" maxlength="8"></label>
+  <label>닉네임<input id="nickname" maxlength="12" placeholder="2~12글자"></label>
+  <div class="buttons"><button id="createRoom">방 만들기</button><button id="joinRoom">참가</button></div>
+</section>
+
+<section id="gamePanel" class="hidden">
+  <div class="layout">
+    <section class="panel">
+      <div class="round"><strong id="roundLabel">대기실</strong><span id="roomLabel"></span></div>
+      <h2 id="question">방장이 시작할 때까지 기다리세요.</h2>
+      <p id="status"></p>
+      <div class="buttons">
+        <button id="startGame" class="hidden">게임 시작</button>
+        <button id="manualBuzz" disabled>수동 BUZZ</button>
+        <button id="voiceAnswer" disabled>음성 답안</button>
+      </div>
+      <div id="answerPanel" class="hidden">
+        <input id="answerInput" maxlength="200" placeholder="답안 입력">
+        <button id="submitAnswer">답안 제출</button>
+      </div>
+      <div id="result" class="result hidden"></div>
+    </section>
+    <aside class="panel"><h2>점수</h2><ol id="scoreboard"></ol></aside>
+  </div>
+
+  <section class="panel">
+    <h2>참가자 영상</h2>
+    <div id="videoGrid" class="video-grid">
+      <article class="video-card">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <canvas id="poseCanvas"></canvas><span>나</span>
+      </article>
+    </div>
+  </section>
+  <section class="panel"><strong>모션 상태:</strong> <span id="poseStatus">준비 전</span></section>
+</section>
+</main>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script type="module" src="{{ url_for('static',filename='js/app.js') }}"></script>
+</body></html>

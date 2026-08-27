@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.pem
+*.key
+*.crt
+*.cer
+instance/
+*.db
+.vscode/
+.DS_Store
